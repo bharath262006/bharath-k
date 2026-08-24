@@ -7,8 +7,8 @@
 # SELinux Permanent File Context Assignment
 # ============================================================
 #
-# Student Name:
-# Register Number:
+# Student Name:bharath k
+# Register Number:1U24IT016
 #
 # Complete all TODO sections.
 # Do not modify the test files.
@@ -24,20 +24,21 @@ echo "=========================================="
 # TODO 1:
 # Create the directory /webdata/files
 # ------------------------------------------------------------
-
+ mkdir -p /webdata/files
 
 # ------------------------------------------------------------
 # TODO 2:
 # Create the file /webdata/files/index.html
 # ------------------------------------------------------------
-
+ touch /webdata/files/index.htm
 
 # ------------------------------------------------------------
 # TODO 3:
 # Display the current SELinux context
 # of /webdata and index.html
 # ------------------------------------------------------------
-
+ ls -Zd /webdata
+  ls -Z /webdata/files/index.html
 
 # ------------------------------------------------------------
 # TODO 4:
@@ -49,14 +50,14 @@ echo "=========================================="
 #
 # Use semanage fcontext
 # ------------------------------------------------------------
-
+ semanage fcontext -a -t httpd_sys_content_t "/webdata(/.*)?"
 
 # ------------------------------------------------------------
 # TODO 5:
 # Apply the permanent SELinux rule
 # using restorecon recursively.
 # ------------------------------------------------------------
-
+  restorecon -Rv /webdata
 
 # ------------------------------------------------------------
 # TODO 6:
@@ -64,7 +65,8 @@ echo "=========================================="
 # of /webdata and index.html
 # ------------------------------------------------------------
 
-
+ ls -Zd /webdata
+  ls -Z /webdata/files/index.ht
 echo "=========================================="
 echo " Assignment completed"
 echo "=========================================="
